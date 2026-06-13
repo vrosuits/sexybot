@@ -1,0 +1,40 @@
+[project]
+name = "sexybot"
+version = "0.1.0"
+description = "A beautiful terminal chatbot with variable-bit brain (1-bit to 16-bit adaptive precision) that learns from random websites, forums and more. Brain-inspired low-precision neural simulation + RAG memory."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "SexyBot Project" }
+]
+dependencies = [
+  "rich>=13.7",
+  "prompt-toolkit>=3.0.43",
+  "requests>=2.31",
+  "beautifulsoup4>=4.12",
+  "lxml>=5.0",
+  "numpy>=1.26",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+semantic = [
+  "scikit-learn>=1.4",  # for optional TFIDF / simple semantic
+]
+llm = [
+  "llama-cpp-python>=0.2.70",  # optional: for real GGUF models (incl low quant / bitnet gguf with compatible)
+]
+full = [
+  "sexybot[semantic,llm]",
+]
+
+[project.scripts]
+sexybot = "sexybot.main:run"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.black]
+line-length = 100
+[tool.ruff]
+line-length = 100
